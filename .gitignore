@@ -1,0 +1,15 @@
+# build artefacts
+*.o
+*.d
+*.axf
+*.map
+.project.ld
+rom_symbol.ld
+firmware/bigme_f7/image/
+firmware/bigme_f7/gcc/hokku_bigme_f7*
+
+# local backups and logs
+stock.bin
+*.log
+__pycache__/
+*.pyc

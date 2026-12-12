@@ -1,0 +1,12 @@
+diff --git a/include/libc/sys/select.h b/include/libc/sys/select.h
+new file mode 100644
+index 0000000..b3f5f6d
+--- /dev/null
++++ b/include/libc/sys/select.h
+@@ -0,0 +1,6 @@
++#ifndef _LIBC_SYS_SELECT_H_
++#define _LIBC_SYS_SELECT_H_
++#ifndef _SYS_SELECT_H
++#define _SYS_SELECT_H
++#endif
++#endif

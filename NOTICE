@@ -1,0 +1,23 @@
+BigMe F7 Pro frame firmware
+Copyright 2026 Simon Rumble
+
+This repository is split-licensed.
+
+Firmware (the `firmware/` directory and the prebuilt image):
+  GPL-3.0 with the Commons Clause, inherited from Hokku.
+  See firmware/LICENSE.txt.
+  Hokku: https://github.com/defl/hokku_epaper
+  Copyright (c) Dennis Fleurbaaij and contributors.
+
+Tools, documentation and the battery-header generator:
+  Apache License, Version 2.0.
+  See LICENSE.
+
+Battery SVG icons:
+  Material Design Icons by Pictogrammers, Apache License 2.0.
+  See battery_icons/LICENSE.
+
+Not included:
+  - the XR872 SDK (https://github.com/divadiow/xr872_sdk), see its licence;
+  - the Fugleramme server (https://github.com/arnegiacomo/fugleramme), see its
+    licence.

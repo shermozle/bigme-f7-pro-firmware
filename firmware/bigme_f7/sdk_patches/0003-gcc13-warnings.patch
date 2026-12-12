@@ -1,0 +1,19 @@
+diff --git a/gcc.mk b/gcc.mk
+--- a/gcc.mk
++++ b/gcc.mk
+@@ -84,6 +84,15 @@
+ 	-fno-exceptions -ffunction-sections -fdata-sections -fomit-frame-pointer \
+ 	-Wall -Werror -Wpointer-arith -Wno-error=unused-function -Wno-error=unused-const-variable \
+ 	-MMD -MP $(OPTIMIZE_FLAG)
++# Legacy SDK: keep -Werror for real errors, don't fail on newer diagnostics.
++CC_FLAGS += -Wno-error=array-bounds -Wno-error=stringop-overflow -Wno-error=stringop-overread \
++	-Wno-error=maybe-uninitialized -Wno-error=format-truncation -Wno-error=implicit-fallthrough \
++	-Wno-error=address-of-packed-member -Wno-error=dangling-pointer -Wno-error=use-after-free \
++	-Wno-error=unused-const-variable -Wno-error=unused-variable -Wno-error=unused-but-set-variable \
++	-Wno-error=sign-compare -Wno-error=missing-braces -Wno-error=parentheses \
++	-Wno-error=misleading-indentation -Wno-error=type-limits -Wno-error=uninitialized \
++	-Wno-error=stringop-truncation -Wno-error=format-overflow -Wno-error=array-parameter \
++	-Wno-error=deprecated-declarations -Wno-error=restrict -Wno-error=address
+ 
+ LD_FLAGS = $(CPU) -Wl,--gc-sections --specs=nano.specs \
+ 	-Wl,-Map=$(basename $@).map,--cref

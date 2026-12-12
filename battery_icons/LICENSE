@@ -1,0 +1,14 @@
+Material Design Icons
+
+The battery-10.svg ... battery-100.svg files are from Material Design Icons
+(MDI) by Pictogrammers:
+
+  https://github.com/Templarian/MaterialDesign
+
+Copyright (c) Pictogrammers.
+
+Licensed under the Apache License, Version 2.0. A copy of the licence is in
+../LICENSES/Apache-2.0.txt.
+
+battery_icons.h in firmware/bigme_f7/ is generated from these SVGs by
+generate_battery_icons.py.

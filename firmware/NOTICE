@@ -1,0 +1,8 @@
+This directory is a modified version of Hokku:
+
+  https://github.com/defl/hokku_epaper
+
+Changes for the BigMe F7 Pro were made in 2026 by Simon Rumble. The modified
+work is distributed under GPL-3.0 with the Commons Clause, the same licence as
+Hokku. The full notice is in LICENSE.txt; the GPL-3.0 text is in
+../LICENSES/GPL-3.0.txt.
