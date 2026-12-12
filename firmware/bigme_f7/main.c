@@ -136,8 +136,6 @@ extern void heap_get_space(uint8_t **start, uint8_t **end, uint8_t **current);
 /* Wake reason captured once at boot (frame-state "wake"): "timer" = hibernation wake. */
 static const char *g_wake = "first_boot";
 static int         g_timer_wake;   /* this boot is the end of an armed hibernation */
-static uint32_t    g_usb_service_until;
-static int         g_usb_service_expired;
 
 static void hokku_capture_wake(void)
 {
@@ -145,13 +143,8 @@ static void hokku_capture_wake(void)
     if (ev & PM_WAKEUP_SRC_WKTIMER) {
         g_wake = "timer";
         g_timer_wake = 1;
-    } else {
-        /* USB insertion on this Pro produces a cold boot, not a wake event.
-         * Every non-timer boot gets a bounded update window. */
-        if (ev != 0)
-            g_wake = "wake_io";
-        g_usb_service_until = OS_GetTime() + 15 * 60;
-        hlog("hokku: USB wake - update console available for 15 min\n");
+    } else if (ev != 0) {
+        g_wake = "wake_io";
     }
 }
 
@@ -1120,28 +1113,23 @@ void hokku_refresh_now(void)
 static int hokku_should_sleep(void)
 {
     /* A host driving this screen over USB needs the console to still be there
-     * next time it looks. Hibernating closes it, so interactive mode outranks
-     * the configured power mode — including an explicit `power sleep`, which is
-     * a standing preference rather than an instruction about right now.
-     *
+     * next time it looks. Interactive mode outranks the configured power mode.
      * Gated on USB inside hokku_interactive_engaged(): if the cable is pulled
      * while the mode is set, this falls straight back to the configured
      * behaviour instead of sitting awake until the battery is flat. */
     if (hokku_interactive_engaged(led_usb_present()))
         return 0;
 
-    if (g_usb_service_until) {
-        if (OS_GetTime() < g_usb_service_until)
-            return 0;
-        g_usb_service_until = 0;
-        g_usb_service_expired = 1;
-        hlog("hokku: USB update window expired - resuming power policy\n");
-    }
-
     switch (hokku_config_get()->power_mode) {
     case HOKKU_PWR_SLEEP: return 1;
     case HOKKU_PWR_AWAKE: return 0;
-    default:              return !led_usb_present();   /* AUTO: sleep only on battery */
+    /* AUTO always hibernates between fetches. It used to stay awake when a
+     * USB-host level was seen, and a non-timer boot opened a 15-minute service
+     * window that was only re-checked after the next fetch; on this Pro the
+     * USB pins are unreliable, so that kept the screen awake for the whole
+     * hour between fetches and flattened the battery. Use `cfg power awake`
+     * or `interactive on` when a host needs the console. */
+    default:              return 1;
     }
 }
 

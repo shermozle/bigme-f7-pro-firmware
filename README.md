@@ -40,9 +40,10 @@ path. If you want a hackable e-ink frame, buy something else.
   firmware.
 - Adds a `YYYY-MM-DD HH:MM` last-refresh timestamp in the bottom-left and a
   Material Design battery icon in the bottom-right.
-- Hibernates between fetches. The panel rail is powered off before sleep, and
-  the unreliable USB wake is not armed, so a charger cannot keep it in a reset
-  loop.
+- Hibernates between fetches. AUTO always sleeps after the redraw; the old
+  USB-service window that kept it awake for the whole hour was removed. The
+  panel rail is powered off before sleep, and the unreliable USB wake is not
+  armed, so a charger cannot keep it in a reset loop.
 - Keeps Wi-Fi credentials and the server URL in flash. A UART console configures
   both; no rebuild is needed to change them.
 - Retains Hokku's A/B OTA support and its `POST /hokku/screen/` mode. The
@@ -130,10 +131,11 @@ refresh
 upgrade
 ```
 
-`cfg power auto|sleep|awake` controls the hibernation policy. USB presence is
-not reliably detectable on this Pro; the firmware does not arm the USB insertion
-wake, so use the power button to wake it. Command reference:
-[docs/console.md](docs/console.md).
+`cfg power auto|sleep|awake` controls the hibernation policy. `auto` and `sleep`
+hibernate after every fetch; use `cfg power awake` (or `interactive on` with USB)
+when a host needs the console. USB presence is not reliably detectable on this
+Pro; the firmware does not arm the USB insertion wake, so use the power button
+to wake it. Command reference: [docs/console.md](docs/console.md).
 
 ## Server
 

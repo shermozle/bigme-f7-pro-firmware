@@ -54,9 +54,16 @@ cfg power awake
 cfg save
 ```
 
-- `auto` (default): stay awake when USB is detected, hibernate on battery.
-- `sleep`: hibernate between fetches even when USB is present.
-- `awake`: never hibernate.
+- `auto` (default): hibernate after every fetch, whether USB is present or not.
+- `sleep`: the same as `auto`.
+- `awake`: never hibernate; use this for bench work or to keep the console.
+
+AUTO used to keep the screen awake for an hour after a non-timer boot via a USB
+service window. On this Pro the USB-presence pins are unreliable, so that kept
+it awake between fetches and flattened the battery. It was removed. The console
+is available only while the frame is awake; if you need it for more than the
+fetch window, power-cycle and send `cfg power awake` or `interactive on` before
+the frame hibernates.
 
 USB presence on this Pro is not reliable. The firmware does not arm the PA6 USB
 wake; a charger cannot keep the frame in a reboot loop. The panel rail is

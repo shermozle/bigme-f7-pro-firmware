@@ -40,7 +40,9 @@ The board port differs from upstream Hokku's BigMe F7 support in these ways:
 - the payload is streamed straight to the controller, with no half-frame buffer;
 - `epd_suspend()` powers the panel rail `PB17` down before hibernation;
 - the PA6 USB wake is not armed, because this Pro's USB presence pins are
-  unreliable and a charger can retrigger a reset loop.
+  unreliable and a charger can retrigger a reset loop;
+- AUTO always hibernates between fetches; the old USB service window was
+  removed because it kept the screen awake for an hour after a non-timer boot.
 
 It is not a general Hokku release. Use upstream Hokku for the other boards.
 

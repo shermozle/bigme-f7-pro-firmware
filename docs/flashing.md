@@ -106,9 +106,9 @@ afterwards.
   The stock application does not implement `upgrade`.
 - **Image is upside down:** the PSR/CS fix in `firmware/bigme_f7/epd.c` is for
   this panel revision. A new unit may use a different scan direction.
-- **Frame never sleeps:** the USB presence pins on this Pro are unreliable. The
-  firmware does not arm the PA6 USB wake; check `cfg power auto` and read
-  `cfg show` over UART.
+- **Frame never sleeps:** AUTO now always hibernates after a fetch; check
+  `cfg show` says `power=auto` or `power=sleep`. The old USB service window was
+  removed because it kept the frame awake for an hour after a non-timer boot.
 - **Battery drains quickly:** the panel rail (`PB17`) is powered off in
   `epd_suspend()` before hibernation. If a unit still drains, measure the sleep
   current and check the WLAN power-down and PM mode in the console log.
