@@ -40,9 +40,8 @@ static void hokku_config_defaults(void)
     strncpy(g_cfg.screen_name, "bigme-f7", HOKKU_NAME_MAX - 1);
     /* DHCP by default; `cfg ip <ip> <gw> <nm>` opts into a static address. */
     g_cfg.use_dhcp = 1;
-    /* AUTO: stay awake on USB, deep-sleep on battery. Verified on hardware
-     * 2026-07-05 — PA20 USB-detect polarity correct (usb_present=1 on USB) and
-     * the hibernation timer-wake cycle (180 s, WiFi-off-first) is clean. */
+    /* AUTO: stay awake on USB, deep-sleep on battery. The F7 Pro's
+     * USB-presence pins are unreliable; see docs/hardware.md. */
     g_cfg.power_mode = HOKKU_PWR_AUTO;
     strncpy(g_cfg.nm, "255.255.255.0", HOKKU_IP_MAX - 1);
 }
