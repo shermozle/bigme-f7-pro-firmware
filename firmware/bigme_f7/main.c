@@ -174,8 +174,10 @@ uint32_t hokku_battery_mv(void)          /* also used by the `cfg show` diagnost
             return 0;
         g_adc_ready = 1;
     }
-    if (HAL_ADC_Conv_Polling(ADC_CHANNEL_4, &data, 1000) != HAL_OK)   /* PA14 pack sense, NOT VBAT */
-        return 0;
+    /* On hardware every second conversion comes back as 0, so retry once. */
+    for (int i = 0; i < 2 && data == 0; i++)
+        if (HAL_ADC_Conv_Polling(ADC_CHANNEL_4, &data, 1000) != HAL_OK)   /* PA14 pack sense, NOT VBAT */
+            return 0;
     /* OEM battery scaling (reverse-engineered from the OEM boot partition's
      * adc_voltage_get @VMA 0x20122c): a ratio-1 external channel (2500 mV ref,
      * 12-bit) behind a ~4.37:1 divider on PA14, compiled as
